@@ -1,0 +1,37 @@
+name: Radar
+
+on:
+  schedule:
+    - cron: "47 4 * * *" # 10:17 in India
+    - cron: "17 12 * * *" # 17:47 in India, only does something when the first run was missed
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: python3 -m unittest discover tests
+
+      - name: Find free issues
+        run: python3 radar.py --if-missing
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit
+        run: |
+          git add README.md data
+          git diff --cached --quiet && exit 0
+          git config user.name "Anikesh Kumar"
+          git config user.email "57736909+Anikesh0001@users.noreply.github.com"
+          git commit -m "Update free issues for $(TZ=Asia/Kolkata date +%F)"
+          git push

@@ -36,6 +36,10 @@ QUERY = """query($q:String!,$after:String){search(query:$q,type:ISSUE,first:50,a
   ... on CrossReferencedEvent{source{... on PullRequest{state}}}
   ... on ConnectedEvent{subject{... on PullRequest{state}}}}}}}}}"""
 
+# The timeline of an issue does not list every pull request that names it, so these are read too
+PULLS = """query($o:String!,$r:String!){repository(owner:$o,name:$r){
+ pullRequests(states:OPEN,first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{title body headRefName}}}}"""
+
 CLAIM = re.compile(
     r"(?:\b|(?=/))(i'?d (like|love) to (work|take)|i'?ll (take|work)|i will (take|work)|working on (this|it)"
     r"|assign (this|me|it)|/assign|can i (work|take|pick)|pick (it|this) up|i('?m| am) going to|submit (the|a) pr)",
@@ -43,17 +47,17 @@ CLAIM = re.compile(
 )
 
 
-def ask(variables):
+def ask(query, variables):
     request = urllib.request.Request(
         "https://api.github.com/graphql",
-        json.dumps({"query": QUERY, "variables": variables}).encode(),
+        json.dumps({"query": query, "variables": variables}).encode(),
         {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "User-Agent": "open-issue-radar"},
     )
     with urllib.request.urlopen(request, timeout=60) as response:
         answer = json.load(response)
     if answer.get("errors"):
         raise SystemExit(f"GitHub search failed: {answer['errors']}")
-    return answer["data"]["search"]
+    return answer["data"]
 
 
 def search(language, since):
@@ -63,7 +67,7 @@ def search(language, since):
     )
     issues, after = {}, None
     for _ in range(PAGES):
-        page = ask({"q": q, "after": after})
+        page = ask(QUERY, {"q": q, "after": after})["search"]
         issues.update({node["url"]: node for node in page["nodes"] if node})
         if not page["pageInfo"]["hasNextPage"]:
             break
@@ -82,14 +86,30 @@ def is_free(issue):
     return not any(CLAIM.search(c["body"].replace("\u2019", "'")) for c in issue["comments"]["nodes"])
 
 
-def pick(issues):
+def open_pulls(repo):
+    owner, name = repo.split("/")
+    return ask(PULLS, {"o": owner, "r": name})["repository"]["pullRequests"]["nodes"]
+
+
+def is_named(number, pulls):
+    """An open pull request names the issue in its title, text or branch."""
+    text = re.compile(rf"(?:#|/issues/){number}\b")
+    branch = re.compile(rf"(?<!\d){number}(?!\d)")
+    return any(text.search(f"{p['title']}\n{p['body']}") or branch.search(p["headRefName"]) for p in pulls)
+
+
+def pick(issues, pulls_of=open_pulls):
     """Free issues in known repositories: at most two per repository, most stars first."""
-    seen, out = {}, []
+    seen, out, pulls = {}, [], {}
     for issue in sorted(issues, key=lambda i: -i["repository"]["stargazerCount"]):
         name = issue["repository"]["nameWithOwner"]
         if name in SKIP or issue["repository"]["stargazerCount"] < MIN_STARS or seen.get(name, 0) == 2:
             continue
         if not is_free(issue):
+            continue
+        if name not in pulls:
+            pulls[name] = pulls_of(name)
+        if is_named(issue["number"], pulls[name]):
             continue
         seen[name] = seen.get(name, 0) + 1
         out.append(issue)
@@ -132,7 +152,8 @@ def main():
         batches = list(pool.map(lambda language: search(language, since), LANGUAGES))
     if not any(batches):
         raise SystemExit("GitHub returned no issues at all, so nothing was written")
-    found = {language: pick(batch) for language, batch in zip(LANGUAGES, batches)}
+    with ThreadPoolExecutor(4) as pool:
+        found = dict(zip(LANGUAGES, pool.map(pick, batches)))
 
     text = README.read_text()
     before, after = text.split(START)[0], text.split(END)[1]

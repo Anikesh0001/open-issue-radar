@@ -8,7 +8,7 @@ import radar
 
 def issue(repo="a/b", stars=1000, assignees=0, prs=(), comments=()):
     return {
-        "title": "t", "url": "u", "createdAt": "2026-01-01T00:00:00Z",
+        "number": 12, "title": "t", "url": "u", "createdAt": "2026-01-01T00:00:00Z",
         "assignees": {"totalCount": assignees},
         "repository": {"nameWithOwner": repo, "stargazerCount": stars},
         "timelineItems": {"nodes": [{"source": {"state": s}} for s in prs]},
@@ -27,8 +27,15 @@ class RadarTest(unittest.TestCase):
             self.assertFalse(radar.is_free(issue(comments=[text])), text)
 
     def test_pick_limits_repositories(self):
-        found = radar.pick([issue("a/b")] * 3 + [issue("c/d", stars=9000), issue("e/f", stars=10)])
+        found = radar.pick([issue("a/b")] * 3 + [issue("c/d", stars=9000), issue("e/f", stars=10)], lambda repo: [])
         self.assertEqual([i["repository"]["nameWithOwner"] for i in found], ["c/d", "a/b", "a/b"])
+
+    def test_named_by_a_pull_request(self):
+        pull = {"title": "Fix it", "body": "", "headRefName": "patch"}
+        self.assertFalse(radar.is_named(12, [pull, {**pull, "body": "see #123"}]))
+        for change in ({"title": "Fix it to close #12"}, {"body": "x/issues/12"}, {"headRefName": "fix/12-it"}):
+            self.assertTrue(radar.is_named(12, [{**pull, **change}]), change)
+        self.assertEqual(radar.pick([issue()], lambda repo: [{**pull, "body": "Closes #12"}]), [])
 
     def test_title_cannot_break_the_table(self):
         self.assertEqual(radar.cell("a | b\n[x](y) <img>"), r"a \| b \[x\](y) \<img\>")

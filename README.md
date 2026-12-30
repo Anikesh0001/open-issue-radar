@@ -5,34 +5,33 @@ Good first issues that nobody has taken yet, in repositories with 500+ stars. Up
 Many "good first issue" lists are full of issues that already have a pull request. This one leaves out an issue when it has an assignee, an open or merged pull request, or a recent comment from someone asking to work on it.
 
 <!-- radar:start -->
-Last update: **2026-12-30**
+Last update: **2026-12-31**
 
 ### Python
 
 | Issue | Repository | Stars | Opened |
 |---|---|--:|---|
-| [PDF chunks have NULL start\_byte/end\_byte](https://github.com/chunkhound/chunkhound/issues/839) | chunkhound/chunkhound | 1,513 | 2026-12-30 |
-| [Read "\*\*Phase 1\*\* (2026–2028): …" and "Milestone 1" correctly as the first step in the brief](https://github.com/shuxiachai/academic-commercialization-agent/issues/1683) | shuxiachai/academic-commercialization-agent | 797 | 2026-12-30 |
-| [Don't cut a long conclusion in the middle of a word on the conclusion card](https://github.com/shuxiachai/academic-commercialization-agent/issues/1681) | shuxiachai/academic-commercialization-agent | 797 | 2026-12-30 |
-| [mcp-install: add an Augment (Auggie CLI) target](https://github.com/Aletheore/Aletheore/issues/2583) | Aletheore/Aletheore | 767 | 2026-12-30 |
-| [Messaging: read Spring's @RabbitListener and @JmsListener](https://github.com/Aletheore/Aletheore/issues/2582) | Aletheore/Aletheore | 767 | 2026-12-30 |
-| [Link the CWE of a finding to its description](https://github.com/martian56/redcell/issues/1227) | martian56/redcell | 564 | 2026-12-30 |
-| [Link a finding on the Findings page to the run that found it](https://github.com/martian56/redcell/issues/1226) | martian56/redcell | 564 | 2026-12-30 |
+| [chain-lateral-to-datastore attaches compose-no-network-segmentation even when services declare netwo](https://github.com/OWASP/DockSec/issues/639) | OWASP/DockSec | 542 | 2026-12-30 |
 
 ### JavaScript
 
 | Issue | Repository | Stars | Opened |
 |---|---|--:|---|
-| [💡Hide playlists fully consisting of videos from a blocked channel](https://github.com/code-charity/youtube/issues/4607) | code-charity/youtube | 4,748 | 2026-12-29 |
-| [💡 End of video suggestions back to 12 instead of 3.](https://github.com/code-charity/youtube/issues/4606) | code-charity/youtube | 4,748 | 2026-12-29 |
-| [A jellyfish: a new scene for the playground](https://github.com/fournarin/claymation/issues/272) | fournarin/claymation | 1,967 | 2026-12-30 |
-| [A birthday cake: a new scene for the playground](https://github.com/fournarin/claymation/issues/270) | fournarin/claymation | 1,967 | 2026-12-30 |
-| [feat(workbench): add diff line-range jump and collapsible file groups](https://github.com/brunnojob/patchscope/issues/202) | brunnojob/patchscope | 609 | 2026-12-30 |
-| [feat(rules): detect package.json lifecycle scripts (postinstall / preinstall) added in PRs](https://github.com/brunnojob/patchscope/issues/196) | brunnojob/patchscope | 609 | 2026-12-30 |
+| [Open a shared film in Arabic (العربية)](https://github.com/fournarin/claymation/issues/289) | fournarin/claymation | 2,087 | 2026-12-30 |
+| [feat(docs): add pre-commit hook and Husky integration guide](https://github.com/brunnojob/patchscope/issues/245) | brunnojob/patchscope | 609 | 2026-12-30 |
+| [feat(cli): add --exclude-path \<glob\> flag to skip generated or vendored directories](https://github.com/brunnojob/patchscope/issues/241) | brunnojob/patchscope | 609 | 2026-12-30 |
+| [feat(workbench): add severity filter chips and instant text search across parsed failures](https://github.com/brunnojob/cifuse/issues/147) | brunnojob/cifuse | 500 | 2026-12-30 |
+| [feat(cli): add --format csv export for tracking recurring flaky CI signatures over time](https://github.com/brunnojob/cifuse/issues/142) | brunnojob/cifuse | 500 | 2026-12-30 |
 
 ### TypeScript
 
-Nothing free today.
+| Issue | Repository | Stars | Opened |
+|---|---|--:|---|
+| [Painel da plataforma em inglês: os gráficos de uso mostram os números no formato brasileiro (1.234)](https://github.com/melgarafael/DeskcommCRM/issues/7485) | melgarafael/DeskcommCRM | 5,876 | 2026-12-30 |
+| [Agente › Guardrails: clicar no nome dos campos de uma regra não leva ao campo](https://github.com/melgarafael/DeskcommCRM/issues/7484) | melgarafael/DeskcommCRM | 5,876 | 2026-12-30 |
+| [Write a README for the Figma connector](https://github.com/CoWork-OS/CoWork-OS/issues/1468) | CoWork-OS/CoWork-OS | 594 | 2026-12-30 |
+| [Give icon-only buttons a name for screen readers](https://github.com/CoWork-OS/CoWork-OS/issues/1466) | CoWork-OS/CoWork-OS | 594 | 2026-12-30 |
+| [docs: add a guide for adding a Hetzner server](https://github.com/devopness/devopness/issues/4180) | devopness/devopness | 591 | 2026-12-30 |
 
 ### Kotlin
 

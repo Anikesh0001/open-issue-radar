@@ -5,37 +5,36 @@ Good first issues that nobody has taken yet, in repositories with 500+ stars. Up
 Many "good first issue" lists are full of issues that already have a pull request. This one leaves out an issue when it has an assignee, an open or merged pull request, or a recent comment from someone asking to work on it.
 
 <!-- radar:start -->
-Last update: **2026-12-31**
+Last update: **2027-01-01**
 
 ### Python
 
 | Issue | Repository | Stars | Opened |
 |---|---|--:|---|
-| [chain-lateral-to-datastore attaches compose-no-network-segmentation even when services declare netwo](https://github.com/OWASP/DockSec/issues/639) | OWASP/DockSec | 542 | 2026-12-30 |
+| [The window list misses windows of Windows itself (Start, "Open with", firewall question)](https://github.com/CursorTouch/Windows-MCP/issues/929) | CursorTouch/Windows-MCP | 13,376 | 2026-12-31 |
+| [Use the page's own heading when a market source's title is only its address](https://github.com/shuxiachai/academic-commercialization-agent/issues/1837) | shuxiachai/academic-commercialization-agent | 833 | 2026-12-31 |
 
 ### JavaScript
 
 | Issue | Repository | Stars | Opened |
 |---|---|--:|---|
-| [Open a shared film in Arabic (العربية)](https://github.com/fournarin/claymation/issues/289) | fournarin/claymation | 2,087 | 2026-12-30 |
-| [feat(docs): add pre-commit hook and Husky integration guide](https://github.com/brunnojob/patchscope/issues/245) | brunnojob/patchscope | 609 | 2026-12-30 |
-| [feat(cli): add --exclude-path \<glob\> flag to skip generated or vendored directories](https://github.com/brunnojob/patchscope/issues/241) | brunnojob/patchscope | 609 | 2026-12-30 |
-| [feat(workbench): add severity filter chips and instant text search across parsed failures](https://github.com/brunnojob/cifuse/issues/147) | brunnojob/cifuse | 500 | 2026-12-30 |
-| [feat(cli): add --format csv export for tracking recurring flaky CI signatures over time](https://github.com/brunnojob/cifuse/issues/142) | brunnojob/cifuse | 500 | 2026-12-30 |
+| [Open a shared film in Bengali (বাংলা)](https://github.com/fournarin/claymation/issues/358) | fournarin/claymation | 2,188 | 2026-12-31 |
+| [Try the drawing page on a real iPad](https://github.com/fournarin/claymation/issues/355) | fournarin/claymation | 2,188 | 2026-12-31 |
+| [The search of the board page says nothing to a screen reader, and the arrow keys do not reach what i](https://github.com/LeoBernazzoli/co-op/issues/714) | LeoBernazzoli/co-op | 985 | 2026-12-31 |
+| [The relay does not say which version it is, nor when it started](https://github.com/LeoBernazzoli/co-op/issues/713) | LeoBernazzoli/co-op | 985 | 2026-12-31 |
 
 ### TypeScript
 
 | Issue | Repository | Stars | Opened |
 |---|---|--:|---|
-| [Painel da plataforma em inglês: os gráficos de uso mostram os números no formato brasileiro (1.234)](https://github.com/melgarafael/DeskcommCRM/issues/7485) | melgarafael/DeskcommCRM | 5,876 | 2026-12-30 |
-| [Agente › Guardrails: clicar no nome dos campos de uma regra não leva ao campo](https://github.com/melgarafael/DeskcommCRM/issues/7484) | melgarafael/DeskcommCRM | 5,876 | 2026-12-30 |
-| [Write a README for the Figma connector](https://github.com/CoWork-OS/CoWork-OS/issues/1468) | CoWork-OS/CoWork-OS | 594 | 2026-12-30 |
-| [Give icon-only buttons a name for screen readers](https://github.com/CoWork-OS/CoWork-OS/issues/1466) | CoWork-OS/CoWork-OS | 594 | 2026-12-30 |
-| [docs: add a guide for adding a Hetzner server](https://github.com/devopness/devopness/issues/4180) | devopness/devopness | 591 | 2026-12-30 |
+| [Use the shared logger in five more files](https://github.com/CoWork-OS/CoWork-OS/issues/1544) | CoWork-OS/CoWork-OS | 596 | 2026-12-31 |
+| [Make the File deletion settings ready for translation](https://github.com/CoWork-OS/CoWork-OS/issues/1543) | CoWork-OS/CoWork-OS | 596 | 2026-12-31 |
 
 ### Kotlin
 
-Nothing free today.
+| Issue | Repository | Stars | Opened |
+|---|---|--:|---|
+| [Fix Detekt MagicNumber findings: image editing (33 entries)](https://github.com/commons-app/apps-android-commons/issues/7727) | commons-app/apps-android-commons | 1,232 | 2026-12-31 |
 
 <!-- radar:end -->
 

@@ -5,36 +5,27 @@ Good first issues that nobody has taken yet, in repositories with 500+ stars. Up
 Many "good first issue" lists are full of issues that already have a pull request. This one leaves out an issue when it has an assignee, an open or merged pull request, or a recent comment from someone asking to work on it.
 
 <!-- radar:start -->
-Last update: **2027-01-01**
+Last update: **2027-01-02**
 
 ### Python
 
-| Issue | Repository | Stars | Opened |
-|---|---|--:|---|
-| [The window list misses windows of Windows itself (Start, "Open with", firewall question)](https://github.com/CursorTouch/Windows-MCP/issues/929) | CursorTouch/Windows-MCP | 13,376 | 2026-12-31 |
-| [Use the page's own heading when a market source's title is only its address](https://github.com/shuxiachai/academic-commercialization-agent/issues/1837) | shuxiachai/academic-commercialization-agent | 833 | 2026-12-31 |
+Nothing free today.
 
 ### JavaScript
 
 | Issue | Repository | Stars | Opened |
 |---|---|--:|---|
-| [Open a shared film in Bengali (বাংলা)](https://github.com/fournarin/claymation/issues/358) | fournarin/claymation | 2,188 | 2026-12-31 |
-| [Try the drawing page on a real iPad](https://github.com/fournarin/claymation/issues/355) | fournarin/claymation | 2,188 | 2026-12-31 |
-| [The search of the board page says nothing to a screen reader, and the arrow keys do not reach what i](https://github.com/LeoBernazzoli/co-op/issues/714) | LeoBernazzoli/co-op | 985 | 2026-12-31 |
-| [The relay does not say which version it is, nor when it started](https://github.com/LeoBernazzoli/co-op/issues/713) | LeoBernazzoli/co-op | 985 | 2026-12-31 |
+| [Teach the creatures to sing](https://github.com/fournarin/claymation/issues/457) | fournarin/claymation | 2,378 | 2027-01-02 |
+| [Teach the creatures to get dizzy](https://github.com/fournarin/claymation/issues/456) | fournarin/claymation | 2,378 | 2027-01-02 |
+| [With CLAUDE\_CONFIG\_DIR set, the team sees a plan only when it is presented, not while it is written](https://github.com/LeoBernazzoli/co-op/issues/1247) | LeoBernazzoli/co-op | 1,097 | 2027-01-02 |
 
 ### TypeScript
 
-| Issue | Repository | Stars | Opened |
-|---|---|--:|---|
-| [Use the shared logger in five more files](https://github.com/CoWork-OS/CoWork-OS/issues/1544) | CoWork-OS/CoWork-OS | 596 | 2026-12-31 |
-| [Make the File deletion settings ready for translation](https://github.com/CoWork-OS/CoWork-OS/issues/1543) | CoWork-OS/CoWork-OS | 596 | 2026-12-31 |
+Nothing free today.
 
 ### Kotlin
 
-| Issue | Repository | Stars | Opened |
-|---|---|--:|---|
-| [Fix Detekt MagicNumber findings: image editing (33 entries)](https://github.com/commons-app/apps-android-commons/issues/7727) | commons-app/apps-android-commons | 1,232 | 2026-12-31 |
+Nothing free today.
 
 <!-- radar:end -->
 
